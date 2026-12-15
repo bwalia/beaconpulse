@@ -177,5 +177,38 @@
       "title": "시스템",
       "subtitle": "기반 모니터링 엔진에 대한 운영자 접근 권한."
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "블로그 사이드바",
+      "onThisPage": "이 페이지의 내용",
+      "archive": "보관함",
+      "thisWeek": "이번 주",
+      "thisMonth": "이번 달",
+      "weekOf": "{date} 주",
+      "toggleYear": "{year}년의 월 보기",
+      "recentWeeks": "최근 주",
+      "fullArchive": "전체 보관함",
+      "viewFullArchive": "전체 보관함 보기",
+      "related": "관련 링크",
+      "postCount": "{count, plural, other {# 개 글}}",
+      "pages": {
+        "monitors": "모니터 가이드",
+        "alerts": "알림 가이드",
+        "statusPages": "상태 페이지 가이드",
+        "automation": "자동화 가이드",
+        "api": "API 참조"
+      }
+    },
+    "archive": {
+      "title": "{section} 보관함",
+      "subtitle": "모든 글, 최신순.",
+      "filters": "보관함 필터",
+      "all": "전체",
+      "year": "연도",
+      "month": "월",
+      "week": "주",
+      "showing": "{count, plural, other {# 개 글}}"
+    }
   }
 }

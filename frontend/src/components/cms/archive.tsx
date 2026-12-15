@@ -8,7 +8,7 @@ import {
   recentWeeks,
   type ArchiveFilter,
 } from "@/lib/blog-archive";
-import { CMS_BASE_PATH, type CmsKind, type CmsPostSummary } from "@/lib/cms";
+import { CMS_BASE_PATH, sectionCategory, type CmsKind, type CmsPostSummary } from "@/lib/cms";
 
 // The full archive (Blog Sidebar Standard v1, section D): every post in a section with
 // year / month / week filters. Filters are path segments and pagination is ?page=N, so
@@ -54,6 +54,7 @@ export async function ArchiveListing({
   const dates = archiveDates(await getLocale());
   const base = CMS_BASE_PATH[kind];
   const section = t(`${kind}.title`);
+  const sectionSlug = sectionCategory(kind);
   const tree = buildArchiveTree(posts);
   const weeks = recentWeeks(posts, 4);
   const weekLabel = (start: string) => t("sidebar.weekOf", { date: dates.day(start) });
@@ -167,8 +168,9 @@ export async function ArchiveListing({
       ) : (
         <ul className="mt-10 divide-y divide-slate-900/10 border-y border-slate-900/10 dark:divide-white/10 dark:border-white/10">
           {shown.map((p) => {
+            // The section's own category is on every post here, so it isn't a useful chip.
             const chips = [...p.categories, ...p.tags].filter(
-              (c, i, all) => all.findIndex((o) => o.slug === c.slug) === i,
+              (c, i, all) => c.slug !== sectionSlug && all.findIndex((o) => o.slug === c.slug) === i,
             );
             return (
               <li key={p.uuid || p.slug} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-6">

@@ -16,7 +16,7 @@ import {
   type TocItem,
 } from "@/lib/blog-archive";
 import { RELATED_PAGE_RULES } from "@/lib/blog-related-pages";
-import { CMS_BASE_PATH, type CmsKind, type CmsPostSummary } from "@/lib/cms";
+import { CMS_BASE_PATH, sectionCategory, type CmsKind, type CmsPostSummary } from "@/lib/cms";
 import { ArchiveYearToggle, TableOfContents } from "./sidebar-client";
 
 // The blog/article detail sidebar (Blog Sidebar Standard v1): On this page → Archive →
@@ -89,7 +89,7 @@ export async function BlogSidebar({
 
   const tree = buildArchiveTree(posts, now);
   const weeks = recentWeeks(posts, 4);
-  const related = relatedPosts(post, posts, 5);
+  const related = relatedPosts(post, posts, 5, [sectionCategory(kind)]);
   const pages = relatedPages(post, RELATED_PAGE_RULES, 3);
 
   const current = postDate(post);

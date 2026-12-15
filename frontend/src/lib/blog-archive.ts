@@ -182,21 +182,32 @@ export function titleTokens(title: string): Set<string> {
   );
 }
 
-const termSlugs = (p: ArchivePost) => new Set([...p.tags, ...p.categories].map((t) => t.slug));
+const termSlugs = (p: ArchivePost, ignore: ReadonlySet<string>) =>
+  new Set([...p.tags, ...p.categories].map((t) => t.slug).filter((s) => !ignore.has(s)));
 
 /**
  * Up to `n` other posts relevant to `current`: +3 per shared tag/category, +1 per shared
  * title word; ties go to the newer post. Posts that share nothing are dropped — never
  * pad with unrelated posts.
+ *
+ * `ignoreTerms` are term slugs every post in the list shares by construction — the
+ * section's own category ("blog", "articles"), which is how the CMS splits the sections.
+ * Counting it would score every sibling +3 and turn "related" into "most recent".
  */
-export function relatedPosts<T extends ArchivePost>(current: ArchivePost, posts: T[], n = 5): T[] {
-  const terms = termSlugs(current);
+export function relatedPosts<T extends ArchivePost>(
+  current: ArchivePost,
+  posts: T[],
+  n = 5,
+  ignoreTerms: Iterable<string> = [],
+): T[] {
+  const ignore = new Set(ignoreTerms);
+  const terms = termSlugs(current, ignore);
   const words = titleTokens(current.title);
   const scored: { post: T; score: number; time: number }[] = [];
   for (const p of posts) {
     if (p.slug === current.slug) continue;
     let score = 0;
-    for (const t of termSlugs(p)) if (terms.has(t)) score += 3;
+    for (const t of termSlugs(p, ignore)) if (terms.has(t)) score += 3;
     for (const w of titleTokens(p.title)) if (words.has(w)) score += 1;
     if (score > 0) scored.push({ post: p, score, time: postDate(p)?.getTime() ?? 0 });
   }
@@ -316,8 +327,9 @@ export function addHeadingIds(html: string): { html: string; toc: TocItem[] } {
 
 /**
  * Archive/sidebar date labels, always day-month-year ("14 Dec 2026", "December 2026")
- * in UTC — the same boundaries the buckets use. English is pinned to en-GB order so
- * labels don't flip to month-first for en-US; other locales use their own wording.
+ * in UTC — the same boundaries the buckets use. The ORDER is pinned for every locale
+ * (a product decision: en-US must not flip to month-first, ja/zh/ko must not flip to
+ * year-first); only the month NAME is localised. English uses en-GB names.
  */
 export function archiveDates(locale: string) {
   const tag = /^en(\b|-|_|$)/i.test(locale) ? "en-GB" : locale;
@@ -325,11 +337,33 @@ export function archiveDates(locale: string) {
   const dayFmt = fmt({ day: "numeric", month: "short", year: "numeric" });
   const monthYearFmt = fmt({ month: "long", year: "numeric" });
   const monthFmt = fmt({ month: "long" });
+  const monthShortFmt = fmt({ month: "short" });
+  // Pick the localised parts out and join them in our fixed order, dropping the
+  // locale's own literals ("de", "年", ",") along with its ordering.
+  const parts = (f: Intl.DateTimeFormat, d: Date) => {
+    const out: Partial<Record<Intl.DateTimeFormatPartTypes, string>> = {};
+    for (const p of f.formatToParts(d)) if (p.type !== "literal") out[p.type] = p.value;
+    return out;
+  };
+  // ja/zh write the month as a bare number inside a date ("2026年12月14日" → "12"); use
+  // the standalone month ("12月") there so the label still names the month.
+  const monthName = (inDate: string | undefined, standalone: Intl.DateTimeFormat, d: Date) =>
+    inDate && !/^\d+$/.test(inDate) ? inDate : standalone.format(d);
+  const toDate = (d: Date | string) =>
+    typeof d === "string" && !d.includes("T") ? new Date(`${d}T00:00:00Z`) : new Date(d);
   return {
     /** "14 Dec 2026" from a Date or a "yyyy-mm-dd" key. */
-    day: (d: Date | string) => dayFmt.format(typeof d === "string" && !d.includes("T") ? new Date(`${d}T00:00:00Z`) : new Date(d)),
+    day: (d: Date | string) => {
+      const date = toDate(d);
+      const p = parts(dayFmt, date);
+      return `${p.day} ${monthName(p.month, monthShortFmt, date)} ${p.year}`;
+    },
     /** "December 2026" */
-    monthYear: (year: number, month: number) => monthYearFmt.format(new Date(Date.UTC(year, month - 1, 1))),
+    monthYear: (year: number, month: number) => {
+      const date = new Date(Date.UTC(year, month - 1, 1));
+      const p = parts(monthYearFmt, date);
+      return `${monthName(p.month, monthFmt, date)} ${p.year}`;
+    },
     /** "December" */
     month: (month: number) => monthFmt.format(new Date(Date.UTC(2000, month - 1, 1))),
   };

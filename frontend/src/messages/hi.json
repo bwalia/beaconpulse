@@ -177,5 +177,38 @@
       "title": "सिस्टम",
       "subtitle": "अंतर्निहित निगरानी इंजनों तक ऑपरेटर पहुंच।"
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "ब्लॉग साइडबार",
+      "onThisPage": "इस पेज पर",
+      "archive": "संग्रह",
+      "thisWeek": "इस सप्ताह",
+      "thisMonth": "इस महीने",
+      "weekOf": "{date} का सप्ताह",
+      "toggleYear": "{year} के महीने दिखाएँ",
+      "recentWeeks": "हाल के सप्ताह",
+      "fullArchive": "पूरा संग्रह",
+      "viewFullArchive": "पूरा संग्रह देखें",
+      "related": "संबंधित लिंक",
+      "postCount": "{count, plural, one {# पोस्ट} other {# पोस्ट}}",
+      "pages": {
+        "monitors": "मॉनिटर गाइड",
+        "alerts": "अलर्ट गाइड",
+        "statusPages": "स्टेटस पेज गाइड",
+        "automation": "ऑटोमेशन गाइड",
+        "api": "API संदर्भ"
+      }
+    },
+    "archive": {
+      "title": "{section} संग्रह",
+      "subtitle": "सभी पोस्ट, नई से पुरानी।",
+      "filters": "संग्रह फ़िल्टर करें",
+      "all": "सभी",
+      "year": "वर्ष",
+      "month": "महीना",
+      "week": "सप्ताह",
+      "showing": "{count, plural, one {# पोस्ट} other {# पोस्ट}}"
+    }
   }
 }

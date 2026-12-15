@@ -177,5 +177,38 @@
       "title": "System",
       "subtitle": "Betreiberzugriff auf die zugrunde liegenden Monitoring-Engines."
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "Blog-Seitenleiste",
+      "onThisPage": "Auf dieser Seite",
+      "archive": "Archiv",
+      "thisWeek": "Diese Woche",
+      "thisMonth": "Dieser Monat",
+      "weekOf": "Woche vom {date}",
+      "toggleYear": "Monate von {year} anzeigen",
+      "recentWeeks": "Letzte Wochen",
+      "fullArchive": "Vollständiges Archiv",
+      "viewFullArchive": "Vollständiges Archiv ansehen",
+      "related": "Verwandte Links",
+      "postCount": "{count, plural, one {# Beitrag} other {# Beiträge}}",
+      "pages": {
+        "monitors": "Leitfaden: Monitore",
+        "alerts": "Leitfaden: Alarme",
+        "statusPages": "Leitfaden: Statusseiten",
+        "automation": "Leitfaden: Automatisierung",
+        "api": "API-Referenz"
+      }
+    },
+    "archive": {
+      "title": "{section}-Archiv",
+      "subtitle": "Alle Beiträge, die neuesten zuerst.",
+      "filters": "Archiv filtern",
+      "all": "Alle",
+      "year": "Jahr",
+      "month": "Monat",
+      "week": "Woche",
+      "showing": "{count, plural, one {# Beitrag} other {# Beiträge}}"
+    }
   }
 }

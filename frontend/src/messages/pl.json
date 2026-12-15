@@ -177,5 +177,38 @@
       "title": "System",
       "subtitle": "Dostęp operatora do podstawowych silników monitorowania."
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "Pasek boczny bloga",
+      "onThisPage": "Na tej stronie",
+      "archive": "Archiwum",
+      "thisWeek": "Ten tydzień",
+      "thisMonth": "Ten miesiąc",
+      "weekOf": "Tydzień od {date}",
+      "toggleYear": "Pokaż miesiące roku {year}",
+      "recentWeeks": "Ostatnie tygodnie",
+      "fullArchive": "Pełne archiwum",
+      "viewFullArchive": "Zobacz pełne archiwum",
+      "related": "Powiązane linki",
+      "postCount": "{count, plural, one {# wpis} few {# wpisy} many {# wpisów} other {# wpisu}}",
+      "pages": {
+        "monitors": "Przewodnik po monitorach",
+        "alerts": "Przewodnik po alertach",
+        "statusPages": "Przewodnik po stronach statusu",
+        "automation": "Przewodnik po automatyzacji",
+        "api": "Dokumentacja API"
+      }
+    },
+    "archive": {
+      "title": "Archiwum: {section}",
+      "subtitle": "Wszystkie wpisy, od najnowszych.",
+      "filters": "Filtruj archiwum",
+      "all": "Wszystkie",
+      "year": "Rok",
+      "month": "Miesiąc",
+      "week": "Tydzień",
+      "showing": "{count, plural, one {# wpis} few {# wpisy} many {# wpisów} other {# wpisu}}"
+    }
   }
 }

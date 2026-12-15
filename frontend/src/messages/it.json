@@ -177,5 +177,38 @@
       "title": "Sistema",
       "subtitle": "Accesso operatore ai motori di monitoraggio sottostanti."
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "Barra laterale del blog",
+      "onThisPage": "In questa pagina",
+      "archive": "Archivio",
+      "thisWeek": "Questa settimana",
+      "thisMonth": "Questo mese",
+      "weekOf": "Settimana del {date}",
+      "toggleYear": "Mostra i mesi del {year}",
+      "recentWeeks": "Settimane recenti",
+      "fullArchive": "Archivio completo",
+      "viewFullArchive": "Vedi l’archivio completo",
+      "related": "Link correlati",
+      "postCount": "{count, plural, one {# articolo} other {# articoli}}",
+      "pages": {
+        "monitors": "Guida ai monitor",
+        "alerts": "Guida agli avvisi",
+        "statusPages": "Guida alle pagine di stato",
+        "automation": "Guida all’automazione",
+        "api": "Riferimento API"
+      }
+    },
+    "archive": {
+      "title": "Archivio {section}",
+      "subtitle": "Tutti gli articoli, dal più recente.",
+      "filters": "Filtra l’archivio",
+      "all": "Tutti",
+      "year": "Anno",
+      "month": "Mese",
+      "week": "Settimana",
+      "showing": "{count, plural, one {# articolo} other {# articoli}}"
+    }
   }
 }

@@ -49,6 +49,9 @@ const CATEGORY: Record<CmsKind, string> = {
   articles: process.env.BEACON_CMS_ARTICLES_CATEGORY ?? "articles",
 };
 
+/** The category slug a section is filtered by ("" = no filter). Every post in the section carries it. */
+export const sectionCategory = (kind: CmsKind): string => CATEGORY[kind];
+
 export interface CmsTerm {
   name: string;
   slug: string;

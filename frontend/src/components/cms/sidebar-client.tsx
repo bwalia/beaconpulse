@@ -32,17 +32,16 @@ export function TableOfContents({
       .map((i) => document.getElementById(i.id))
       .filter((el): el is HTMLElement => el !== null);
     if (els.length === 0 || typeof IntersectionObserver === "undefined") return;
-    const visible = new Set<string>();
+    // The observer only says WHEN a heading crosses the reading line (40% down the
+    // viewport); the active section is then the last heading above that line. Deriving it
+    // from positions (not from which headings are "visible") keeps it right when
+    // scrolling back up, where the section you're in has its heading off-screen.
     const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) visible.add(e.target.id);
-          else visible.delete(e.target.id);
-        }
-        // The first heading (in document order) inside the reading band wins; when none
-        // is, keep the last one — the reader is inside that section's body.
-        const first = els.find((el) => visible.has(el.id));
-        if (first) setActive(first.id);
+      () => {
+        const line = window.innerHeight * 0.4;
+        let current: HTMLElement | undefined;
+        for (const el of els) if (el.getBoundingClientRect().top <= line) current = el;
+        setActive(current ? current.id : null);
       },
       // The band starts under the fixed site header and ends 60% down the viewport.
       { rootMargin: "-112px 0px -60% 0px", threshold: 0 },

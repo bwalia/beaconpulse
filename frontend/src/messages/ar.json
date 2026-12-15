@@ -177,5 +177,38 @@
       "title": "النظام",
       "subtitle": "وصول المشغّل إلى محركات المراقبة الأساسية."
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "الشريط الجانبي للمدونة",
+      "onThisPage": "في هذه الصفحة",
+      "archive": "الأرشيف",
+      "thisWeek": "هذا الأسبوع",
+      "thisMonth": "هذا الشهر",
+      "weekOf": "أسبوع {date}",
+      "toggleYear": "عرض أشهر {year}",
+      "recentWeeks": "الأسابيع الأخيرة",
+      "fullArchive": "الأرشيف الكامل",
+      "viewFullArchive": "عرض الأرشيف الكامل",
+      "related": "روابط ذات صلة",
+      "postCount": "{count, plural, zero {# منشور} one {# منشور} two {# منشور} few {# منشورات} many {# منشورًا} other {# منشور}}",
+      "pages": {
+        "monitors": "دليل المراقبات",
+        "alerts": "دليل التنبيهات",
+        "statusPages": "دليل صفحات الحالة",
+        "automation": "دليل الأتمتة",
+        "api": "مرجع API"
+      }
+    },
+    "archive": {
+      "title": "أرشيف {section}",
+      "subtitle": "كل المنشورات، الأحدث أولًا.",
+      "filters": "تصفية الأرشيف",
+      "all": "الكل",
+      "year": "السنة",
+      "month": "الشهر",
+      "week": "الأسبوع",
+      "showing": "{count, plural, zero {# منشور} one {# منشور} two {# منشور} few {# منشورات} many {# منشورًا} other {# منشور}}"
+    }
   }
 }

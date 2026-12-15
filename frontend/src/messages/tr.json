@@ -177,5 +177,38 @@
       "title": "Sistem",
       "subtitle": "Temel izleme motorlarına operatör erişimi."
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "Blog kenar çubuğu",
+      "onThisPage": "Bu sayfada",
+      "archive": "Arşiv",
+      "thisWeek": "Bu hafta",
+      "thisMonth": "Bu ay",
+      "weekOf": "{date} haftası",
+      "toggleYear": "{year} aylarını göster",
+      "recentWeeks": "Son haftalar",
+      "fullArchive": "Tüm arşiv",
+      "viewFullArchive": "Tüm arşivi görüntüle",
+      "related": "İlgili bağlantılar",
+      "postCount": "{count, plural, one {# yazı} other {# yazı}}",
+      "pages": {
+        "monitors": "Monitör kılavuzu",
+        "alerts": "Uyarı kılavuzu",
+        "statusPages": "Durum sayfası kılavuzu",
+        "automation": "Otomasyon kılavuzu",
+        "api": "API başvurusu"
+      }
+    },
+    "archive": {
+      "title": "{section} arşivi",
+      "subtitle": "Tüm yazılar, en yeniden eskiye.",
+      "filters": "Arşivi filtrele",
+      "all": "Tümü",
+      "year": "Yıl",
+      "month": "Ay",
+      "week": "Hafta",
+      "showing": "{count, plural, one {# yazı} other {# yazı}}"
+    }
   }
 }

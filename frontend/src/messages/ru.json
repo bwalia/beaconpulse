@@ -177,5 +177,38 @@
       "title": "Система",
       "subtitle": "Доступ оператора к базовым движкам мониторинга."
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "Боковая панель блога",
+      "onThisPage": "На этой странице",
+      "archive": "Архив",
+      "thisWeek": "Эта неделя",
+      "thisMonth": "Этот месяц",
+      "weekOf": "Неделя с {date}",
+      "toggleYear": "Показать месяцы {year} года",
+      "recentWeeks": "Последние недели",
+      "fullArchive": "Полный архив",
+      "viewFullArchive": "Открыть полный архив",
+      "related": "Связанные ссылки",
+      "postCount": "{count, plural, one {# запись} few {# записи} many {# записей} other {# записи}}",
+      "pages": {
+        "monitors": "Руководство по мониторам",
+        "alerts": "Руководство по оповещениям",
+        "statusPages": "Руководство по страницам статуса",
+        "automation": "Руководство по автоматизации",
+        "api": "Справочник API"
+      }
+    },
+    "archive": {
+      "title": "Архив: {section}",
+      "subtitle": "Все записи, сначала новые.",
+      "filters": "Фильтр архива",
+      "all": "Все",
+      "year": "Год",
+      "month": "Месяц",
+      "week": "Неделя",
+      "showing": "{count, plural, one {# запись} few {# записи} many {# записей} other {# записи}}"
+    }
   }
 }
