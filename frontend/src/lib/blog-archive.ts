@@ -311,3 +311,26 @@ export function addHeadingIds(html: string): { html: string; toc: TocItem[] } {
   );
   return { html: out, toc };
 }
+
+// ── Date labels ──────────────────────────────────────────────────────────────
+
+/**
+ * Archive/sidebar date labels, always day-month-year ("14 Dec 2026", "December 2026")
+ * in UTC — the same boundaries the buckets use. English is pinned to en-GB order so
+ * labels don't flip to month-first for en-US; other locales use their own wording.
+ */
+export function archiveDates(locale: string) {
+  const tag = /^en(\b|-|_|$)/i.test(locale) ? "en-GB" : locale;
+  const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(tag, { timeZone: "UTC", ...o });
+  const dayFmt = fmt({ day: "numeric", month: "short", year: "numeric" });
+  const monthYearFmt = fmt({ month: "long", year: "numeric" });
+  const monthFmt = fmt({ month: "long" });
+  return {
+    /** "14 Dec 2026" from a Date or a "yyyy-mm-dd" key. */
+    day: (d: Date | string) => dayFmt.format(typeof d === "string" && !d.includes("T") ? new Date(`${d}T00:00:00Z`) : new Date(d)),
+    /** "December 2026" */
+    monthYear: (year: number, month: number) => monthYearFmt.format(new Date(Date.UTC(year, month - 1, 1))),
+    /** "December" */
+    month: (month: number) => monthFmt.format(new Date(Date.UTC(2000, month - 1, 1))),
+  };
+}

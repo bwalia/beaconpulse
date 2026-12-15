@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { brand } from "@/brand";
 import {
   addHeadingIds,
+  archiveDates,
   archivePath,
   filterPosts,
   parseMonth,
@@ -140,15 +141,12 @@ async function resolveArchive(kind: CmsKind, { params, searchParams }: ArchivePr
   if (page > 1 && page > Math.ceil(matching.length / ARCHIVE_PER_PAGE)) notFound();
 
   const t = await getTranslations("cms");
-  const format = await getFormatter();
-  const utc = { timeZone: "UTC" } as const;
+  const dates = archiveDates(await getLocale());
   let heading: string | null = null;
   if (filter.week) {
-    heading = t("sidebar.weekOf", {
-      date: format.dateTime(new Date(`${filter.week}T00:00:00Z`), { ...utc, day: "numeric", month: "short", year: "numeric" }),
-    });
+    heading = t("sidebar.weekOf", { date: dates.day(filter.week) });
   } else if (filter.year !== undefined && filter.month !== undefined) {
-    heading = format.dateTime(new Date(Date.UTC(filter.year, filter.month - 1, 1)), { ...utc, month: "long", year: "numeric" });
+    heading = dates.monthYear(filter.year, filter.month);
   } else if (filter.year !== undefined) {
     heading = String(filter.year);
   }

@@ -1,7 +1,8 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 import {
+  archiveDates,
   archivePath,
   buildArchiveTree,
   recentWeeks,
@@ -50,16 +51,12 @@ export async function ArchiveListing({
   heading: string | null;
 }) {
   const t = await getTranslations("cms");
-  const format = await getFormatter();
+  const dates = archiveDates(await getLocale());
   const base = CMS_BASE_PATH[kind];
   const section = t(`${kind}.title`);
   const tree = buildArchiveTree(posts);
   const weeks = recentWeeks(posts, 4);
-  const utc = { timeZone: "UTC" } as const;
-  const weekLabel = (start: string) =>
-    t("sidebar.weekOf", {
-      date: format.dateTime(new Date(`${start}T00:00:00Z`), { ...utc, day: "numeric", month: "short", year: "numeric" }),
-    });
+  const weekLabel = (start: string) => t("sidebar.weekOf", { date: dates.day(start) });
   if (filter.week && !weeks.some((w) => w.start === filter.week)) {
     weeks.unshift({ start: filter.week, count: matching.length });
   }
@@ -135,7 +132,7 @@ export async function ArchiveListing({
                   aria-current={filter.month === m.month ? "page" : undefined}
                   className={chipClass(filter.month === m.month)}
                 >
-                  {format.dateTime(new Date(Date.UTC(selectedYear.year, m.month - 1, 1)), { ...utc, month: "long" })}
+                  {dates.month(m.month)}
                   <span className={countClass}>{m.count}</span>
                 </Link>
               ))}
@@ -180,7 +177,7 @@ export async function ArchiveListing({
                     dateTime={p.publishedAt}
                     className="shrink-0 text-sm tabular-nums text-slate-500 sm:w-32 dark:text-slate-400"
                   >
-                    {format.dateTime(new Date(p.publishedAt), { ...utc, day: "numeric", month: "short", year: "numeric" })}
+                    {dates.day(p.publishedAt)}
                   </time>
                 ) : (
                   <span className="shrink-0 sm:w-32" />

@@ -1,9 +1,10 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { ArrowRightIcon } from "@/components/icons";
 import {
+  archiveDates,
   archivePath,
   buildArchiveTree,
   postDate,
@@ -82,7 +83,7 @@ export async function BlogSidebar({
   posts: CmsPostSummary[];
 }) {
   const t = await getTranslations("cms.sidebar");
-  const format = await getFormatter();
+  const dates = archiveDates(await getLocale());
   const base = CMS_BASE_PATH[kind];
   const now = new Date();
 
@@ -96,15 +97,9 @@ export async function BlogSidebar({
   const curMonth = current ? current.getUTCMonth() + 1 : undefined;
   const curWeek = current ? ymd(weekStart(current)) : undefined;
 
-  const utc = { timeZone: "UTC" } as const;
-  const weekLabel = (start: string) =>
-    t("weekOf", {
-      date: format.dateTime(new Date(`${start}T00:00:00Z`), { ...utc, day: "numeric", month: "short", year: "numeric" }),
-    });
-  const monthLabel = (year: number, month: number) =>
-    format.dateTime(new Date(Date.UTC(year, month - 1, 1)), { ...utc, month: "long", year: "numeric" });
-  const monthName = (month: number) =>
-    format.dateTime(new Date(Date.UTC(2000, month - 1, 1)), { ...utc, month: "long" });
+  const weekLabel = (start: string) => t("weekOf", { date: dates.day(start) });
+  const monthLabel = dates.monthYear;
+  const monthName = dates.month;
   const countLabel = (count: number) => t("postCount", { count });
 
   return (
