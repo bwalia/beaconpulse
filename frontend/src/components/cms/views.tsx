@@ -5,7 +5,9 @@ import type { ReactNode } from "react";
 import { ArrowRightIcon, ClockIcon } from "@/components/icons";
 import { MarketingNav } from "@/components/marketing/nav";
 import { Footer } from "@/components/marketing/sections";
+import type { TocItem } from "@/lib/blog-archive";
 import { CMS_BASE_PATH, type CmsKind, type CmsPost, type CmsPostList, type CmsPostSummary } from "@/lib/cms";
+import { MobileToc } from "./sidebar";
 
 // Server components for the CMS-backed Blog and Articles sections. Both sections share
 // every view; `kind` only picks the base path and the copy.
@@ -144,11 +146,25 @@ export async function PostListing({ kind, list }: { kind: CmsKind; list: CmsPost
   );
 }
 
-/** A single post. The body is CMS-authored HTML from our own OpsAPI namespace. */
-export async function PostArticle({ kind, post }: { kind: CmsKind; post: CmsPost }) {
+/**
+ * A single post. The body is CMS-authored HTML from our own OpsAPI namespace; `html` is
+ * that body with heading ids added (addHeadingIds) so the table of contents can link to
+ * it, and `toc` is the list those ids came from.
+ */
+export async function PostArticle({
+  kind,
+  post,
+  html,
+  toc,
+}: {
+  kind: CmsKind;
+  post: CmsPost;
+  html: string;
+  toc: TocItem[];
+}) {
   const t = await getTranslations("cms");
   return (
-    <article className="mx-auto w-full max-w-3xl px-6 sm:px-10">
+    <article className="min-w-0 max-w-3xl">
       <nav aria-label={t("breadcrumb")} className="text-sm text-slate-500 dark:text-slate-400">
         <Link href="/" className="hover:text-slate-900 dark:hover:text-white">
           {t("home")}
@@ -192,9 +208,11 @@ export async function PostArticle({ kind, post }: { kind: CmsKind; post: CmsPost
         />
       )}
 
+      <MobileToc toc={toc} />
+
       <div
         className="prose-docs prose-cms mt-10 text-lg"
-        dangerouslySetInnerHTML={{ __html: post.html }}
+        dangerouslySetInnerHTML={{ __html: html }}
       />
 
       <div className="mt-16 border-t border-slate-900/10 pt-8 dark:border-white/10">

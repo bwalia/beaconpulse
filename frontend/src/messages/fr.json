@@ -177,5 +177,38 @@
       "title": "Système",
       "subtitle": "Accès opérateur aux moteurs de surveillance sous-jacents."
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "Barre latérale du blog",
+      "onThisPage": "Sur cette page",
+      "archive": "Archives",
+      "thisWeek": "Cette semaine",
+      "thisMonth": "Ce mois-ci",
+      "weekOf": "Semaine du {date}",
+      "toggleYear": "Afficher les mois de {year}",
+      "recentWeeks": "Semaines récentes",
+      "fullArchive": "Archives complètes",
+      "viewFullArchive": "Voir toutes les archives",
+      "related": "Liens connexes",
+      "postCount": "{count, plural, one {# article} other {# articles}}",
+      "pages": {
+        "monitors": "Guide des moniteurs",
+        "alerts": "Guide des alertes",
+        "statusPages": "Guide des pages de statut",
+        "automation": "Guide de l’automatisation",
+        "api": "Référence de l’API"
+      }
+    },
+    "archive": {
+      "title": "Archives — {section}",
+      "subtitle": "Tous les articles, du plus récent au plus ancien.",
+      "filters": "Filtrer les archives",
+      "all": "Tout",
+      "year": "Année",
+      "month": "Mois",
+      "week": "Semaine",
+      "showing": "{count, plural, one {# article} other {# articles}}"
+    }
   }
 }

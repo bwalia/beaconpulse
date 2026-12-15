@@ -177,5 +177,38 @@
       "title": "Sistema",
       "subtitle": "Acceso de operador a los motores de monitorización subyacentes."
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "Barra lateral del blog",
+      "onThisPage": "En esta página",
+      "archive": "Archivo",
+      "thisWeek": "Esta semana",
+      "thisMonth": "Este mes",
+      "weekOf": "Semana del {date}",
+      "toggleYear": "Mostrar los meses de {year}",
+      "recentWeeks": "Semanas recientes",
+      "fullArchive": "Archivo completo",
+      "viewFullArchive": "Ver el archivo completo",
+      "related": "Enlaces relacionados",
+      "postCount": "{count, plural, one {# entrada} other {# entradas}}",
+      "pages": {
+        "monitors": "Guía de monitores",
+        "alerts": "Guía de alertas",
+        "statusPages": "Guía de páginas de estado",
+        "automation": "Guía de automatización",
+        "api": "Referencia de la API"
+      }
+    },
+    "archive": {
+      "title": "Archivo de {section}",
+      "subtitle": "Todas las entradas, de la más reciente a la más antigua.",
+      "filters": "Filtrar el archivo",
+      "all": "Todo",
+      "year": "Año",
+      "month": "Mes",
+      "week": "Semana",
+      "showing": "{count, plural, one {# entrada} other {# entradas}}"
+    }
   }
 }

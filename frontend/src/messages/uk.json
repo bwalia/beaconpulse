@@ -177,5 +177,38 @@
       "title": "Система",
       "subtitle": "Операторський доступ до базових рушіїв моніторингу."
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "Бічна панель блогу",
+      "onThisPage": "На цій сторінці",
+      "archive": "Архів",
+      "thisWeek": "Цей тиждень",
+      "thisMonth": "Цей місяць",
+      "weekOf": "Тиждень з {date}",
+      "toggleYear": "Показати місяці {year} року",
+      "recentWeeks": "Останні тижні",
+      "fullArchive": "Повний архів",
+      "viewFullArchive": "Відкрити повний архів",
+      "related": "Пов’язані посилання",
+      "postCount": "{count, plural, one {# запис} few {# записи} many {# записів} other {# запису}}",
+      "pages": {
+        "monitors": "Посібник з моніторів",
+        "alerts": "Посібник зі сповіщень",
+        "statusPages": "Посібник зі сторінок статусу",
+        "automation": "Посібник з автоматизації",
+        "api": "Довідник API"
+      }
+    },
+    "archive": {
+      "title": "Архів: {section}",
+      "subtitle": "Усі записи, спочатку нові.",
+      "filters": "Фільтр архіву",
+      "all": "Усі",
+      "year": "Рік",
+      "month": "Місяць",
+      "week": "Тиждень",
+      "showing": "{count, plural, one {# запис} few {# записи} many {# записів} other {# запису}}"
+    }
   }
 }

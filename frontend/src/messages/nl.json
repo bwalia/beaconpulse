@@ -177,5 +177,38 @@
       "title": "Systeem",
       "subtitle": "Operatortoegang tot de onderliggende monitoring-engines."
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "Blogzijbalk",
+      "onThisPage": "Op deze pagina",
+      "archive": "Archief",
+      "thisWeek": "Deze week",
+      "thisMonth": "Deze maand",
+      "weekOf": "Week van {date}",
+      "toggleYear": "Maanden van {year} tonen",
+      "recentWeeks": "Recente weken",
+      "fullArchive": "Volledig archief",
+      "viewFullArchive": "Bekijk het volledige archief",
+      "related": "Gerelateerde links",
+      "postCount": "{count, plural, one {# bericht} other {# berichten}}",
+      "pages": {
+        "monitors": "Handleiding monitors",
+        "alerts": "Handleiding meldingen",
+        "statusPages": "Handleiding statuspagina’s",
+        "automation": "Handleiding automatisering",
+        "api": "API-referentie"
+      }
+    },
+    "archive": {
+      "title": "{section}-archief",
+      "subtitle": "Alle berichten, nieuwste eerst.",
+      "filters": "Archief filteren",
+      "all": "Alles",
+      "year": "Jaar",
+      "month": "Maand",
+      "week": "Week",
+      "showing": "{count, plural, one {# bericht} other {# berichten}}"
+    }
   }
 }

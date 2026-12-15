@@ -21,6 +21,8 @@
  * Server-only: import it from server components and route handlers, never a client one.
  */
 
+import { cache } from "react";
+
 /** OpsAPI CMS namespace the content is read from. Per deployment, so a brand can have its own. */
 export const namespace = process.env.BEACON_CMS_NAMESPACE || "beaconpulse";
 
@@ -47,6 +49,9 @@ const CATEGORY: Record<CmsKind, string> = {
   articles: process.env.BEACON_CMS_ARTICLES_CATEGORY ?? "articles",
 };
 
+/** The category slug a section is filtered by ("" = no filter). Every post in the section carries it. */
+export const sectionCategory = (kind: CmsKind): string => CATEGORY[kind];
+
 export interface CmsTerm {
   name: string;
   slug: string;
@@ -63,6 +68,8 @@ export interface CmsPostSummary {
   readingMinutes: number;
   featured: boolean;
   tags: CmsTerm[];
+  /** Every category the post is filed under (primary first), de-duplicated. */
+  categories: CmsTerm[];
 }
 
 export interface CmsPost extends CmsPostSummary {
@@ -85,6 +92,13 @@ type Raw = Record<string, unknown>;
 const asArray = (v: unknown): Raw[] => (Array.isArray(v) ? (v as Raw[]) : []);
 const str = (v: unknown): string => (typeof v === "string" ? v : "");
 
+function terms(list: Raw[]): CmsTerm[] {
+  const seen = new Set<string>();
+  return list
+    .map((t) => ({ name: str(t.name) || str(t.slug), slug: str(t.slug) }))
+    .filter((t) => t.slug && !seen.has(t.slug) && (seen.add(t.slug), true));
+}
+
 // OpsAPI emits Postgres `timestamp` text ("2026-09-29 17:31:26.966869", UTC, no zone).
 // `new Date()` on that is implementation-defined, so normalise to ISO 8601 UTC.
 function isoDate(v: unknown): string | null {
@@ -106,9 +120,11 @@ function mapSummary(p: Raw): CmsPostSummary {
     publishedAt: isoDate(p.published_at),
     readingMinutes: Number(p.reading_minutes) || 0,
     featured: p.is_featured === true,
-    tags: asArray(p.tags)
-      .map((t) => ({ name: str(t.name) || str(t.slug), slug: str(t.slug) }))
-      .filter((t) => t.slug),
+    tags: terms(asArray(p.tags)),
+    categories: terms([
+      ...(p.category && typeof p.category === "object" && !Array.isArray(p.category) ? [p.category as Raw] : []),
+      ...asArray(p.categories),
+    ]),
   };
 }
 
@@ -181,25 +197,42 @@ export async function getPost(kind: CmsKind, slug: string): Promise<CmsPost | nu
   }
 }
 
-/** Every published slug in a section, for the sitemap. */
-export async function getAllSlugs(kind: CmsKind): Promise<{ slug: string; publishedAt: string | null }[]> {
+// The public list endpoint caps perPage (at 50 today), so "everything" means walking the
+// pages. MAX_PAGES bounds a runaway loop if the API ever misreports totalPages.
+const LIST_ALL_PER_PAGE = 50;
+const LIST_ALL_MAX_PAGES = Number(process.env.BEACON_CMS_MAX_LIST_PAGES || 40);
+
+/**
+ * Every published post in a section (summaries — no body), newest first. Walks the
+ * paginated list endpoint; each page goes through the same tagged data cache as every
+ * other CMS read, so the sidebar/archive counts refresh on the revalidate window and on
+ * the publish webhook. Memoised per request with React `cache`, so a page that needs it
+ * in several components (sidebar + metadata) fetches once.
+ *
+ * On a mid-walk failure it returns what it already has (logged) rather than nothing.
+ */
+export const getAllPosts = cache(async (kind: CmsKind): Promise<CmsPostSummary[]> => {
   if (!CMS_ENABLED) return [];
-  const out: { slug: string; publishedAt: string | null }[] = [];
+  const out: CmsPostSummary[] = [];
   try {
     let page = 1;
     let totalPages = 1;
     do {
-      const qs = new URLSearchParams({ page: String(page), perPage: "50" });
+      const qs = new URLSearchParams({ page: String(page), perPage: String(LIST_ALL_PER_PAGE) });
       if (CATEGORY[kind]) qs.set("category", CATEGORY[kind]);
       const body = await cmsGet(`/posts?${qs}`);
-      for (const p of asArray(body?.data)) {
-        if (str(p.slug)) out.push({ slug: str(p.slug), publishedAt: isoDate(p.published_at) });
-      }
+      const rows = asArray(body?.data);
+      out.push(...rows.map(mapSummary).filter((p) => p.slug));
       totalPages = Number((body?.meta as Raw | undefined)?.totalPages) || 1;
       page += 1;
-    } while (page <= totalPages && page <= 20);
+      if (rows.length === 0) break;
+    } while (page <= totalPages && page <= LIST_ALL_MAX_PAGES);
   } catch (e) {
-    console.warn(`cms.getAllSlugs(${kind}) fallback: ${(e as Error).message}`);
+    console.warn(`cms.getAllPosts(${kind}) fallback: ${(e as Error).message}`);
   }
-  return out;
-}
+  // De-duplicate (a post published mid-walk shifts pages) and sort newest first.
+  const bySlug = new Map(out.map((p) => [p.slug, p]));
+  return [...bySlug.values()].sort(
+    (a, b) => (b.publishedAt ? Date.parse(b.publishedAt) : 0) - (a.publishedAt ? Date.parse(a.publishedAt) : 0),
+  );
+});

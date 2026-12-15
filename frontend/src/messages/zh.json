@@ -177,5 +177,38 @@
       "title": "系统",
       "subtitle": "对底层监控引擎的运维访问权限。"
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "博客侧边栏",
+      "onThisPage": "本页内容",
+      "archive": "归档",
+      "thisWeek": "本周",
+      "thisMonth": "本月",
+      "weekOf": "{date} 当周",
+      "toggleYear": "显示 {year} 年的月份",
+      "recentWeeks": "最近几周",
+      "fullArchive": "完整归档",
+      "viewFullArchive": "查看完整归档",
+      "related": "相关链接",
+      "postCount": "{count, plural, other {# 篇文章}}",
+      "pages": {
+        "monitors": "监控指南",
+        "alerts": "告警指南",
+        "statusPages": "状态页指南",
+        "automation": "自动化指南",
+        "api": "API 参考"
+      }
+    },
+    "archive": {
+      "title": "{section}归档",
+      "subtitle": "全部文章,按时间倒序。",
+      "filters": "筛选归档",
+      "all": "全部",
+      "year": "年份",
+      "month": "月份",
+      "week": "周",
+      "showing": "{count, plural, other {# 篇文章}}"
+    }
   }
 }

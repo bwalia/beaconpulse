@@ -177,5 +177,38 @@
       "title": "システム",
       "subtitle": "基盤となる監視エンジンへのオペレーターアクセス。"
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "ブログのサイドバー",
+      "onThisPage": "このページの内容",
+      "archive": "アーカイブ",
+      "thisWeek": "今週",
+      "thisMonth": "今月",
+      "weekOf": "{date} の週",
+      "toggleYear": "{year} 年の月を表示",
+      "recentWeeks": "最近の週",
+      "fullArchive": "すべてのアーカイブ",
+      "viewFullArchive": "すべてのアーカイブを見る",
+      "related": "関連リンク",
+      "postCount": "{count, plural, other {# 件}}",
+      "pages": {
+        "monitors": "モニターガイド",
+        "alerts": "アラートガイド",
+        "statusPages": "ステータスページガイド",
+        "automation": "自動化ガイド",
+        "api": "API リファレンス"
+      }
+    },
+    "archive": {
+      "title": "{section} アーカイブ",
+      "subtitle": "すべての投稿(新しい順)。",
+      "filters": "アーカイブを絞り込む",
+      "all": "すべて",
+      "year": "年",
+      "month": "月",
+      "week": "週",
+      "showing": "{count, plural, other {# 件}}"
+    }
   }
 }

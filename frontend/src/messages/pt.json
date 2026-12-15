@@ -177,5 +177,38 @@
       "title": "Sistema",
       "subtitle": "Acesso de operador aos mecanismos de monitoramento subjacentes."
     }
+  },
+  "cms": {
+    "sidebar": {
+      "label": "Barra lateral do blog",
+      "onThisPage": "Nesta página",
+      "archive": "Arquivo",
+      "thisWeek": "Esta semana",
+      "thisMonth": "Este mês",
+      "weekOf": "Semana de {date}",
+      "toggleYear": "Mostrar os meses de {year}",
+      "recentWeeks": "Semanas recentes",
+      "fullArchive": "Arquivo completo",
+      "viewFullArchive": "Ver o arquivo completo",
+      "related": "Links relacionados",
+      "postCount": "{count, plural, one {# publicação} other {# publicações}}",
+      "pages": {
+        "monitors": "Guia de monitores",
+        "alerts": "Guia de alertas",
+        "statusPages": "Guia de páginas de status",
+        "automation": "Guia de automação",
+        "api": "Referência da API"
+      }
+    },
+    "archive": {
+      "title": "Arquivo de {section}",
+      "subtitle": "Todas as publicações, das mais recentes às mais antigas.",
+      "filters": "Filtrar o arquivo",
+      "all": "Tudo",
+      "year": "Ano",
+      "month": "Mês",
+      "week": "Semana",
+      "showing": "{count, plural, one {# publicação} other {# publicações}}"
+    }
   }
 }
