@@ -223,6 +223,37 @@
     "pageOf": "Page {page} of {total}",
     "breadcrumb": "Breadcrumb",
     "home": "Home",
-    "backTo": "← Back to {section}"
+    "backTo": "← Back to {section}",
+    "sidebar": {
+      "label": "Blog sidebar",
+      "onThisPage": "On this page",
+      "archive": "Archive",
+      "thisWeek": "This week",
+      "thisMonth": "This month",
+      "weekOf": "Week of {date}",
+      "toggleYear": "Show months of {year}",
+      "recentWeeks": "Recent weeks",
+      "fullArchive": "Full archive",
+      "viewFullArchive": "View full archive",
+      "related": "Related links",
+      "postCount": "{count, plural, one {# post} other {# posts}}",
+      "pages": {
+        "monitors": "Monitors guide",
+        "alerts": "Alerts guide",
+        "statusPages": "Status pages guide",
+        "automation": "Automation guide",
+        "api": "API reference"
+      }
+    },
+    "archive": {
+      "title": "{section} archive",
+      "subtitle": "Every post, newest first.",
+      "filters": "Filter the archive",
+      "all": "All",
+      "year": "Year",
+      "month": "Month",
+      "week": "Week",
+      "showing": "{count, plural, one {# post} other {# posts}}"
+    }
   }
 }
